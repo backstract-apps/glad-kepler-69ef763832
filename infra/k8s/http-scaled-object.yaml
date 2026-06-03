@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: glad-kepler-69ef763832-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-54b4ca-coll-aaeb9382c2684945a9abc96fb00e2905/ # e.g. /infallible-naveen-... glad-kepler-69ef763832/
+  scaleTargetRef:
+    name: glad-kepler-69ef763832-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: glad-kepler-69ef763832-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
